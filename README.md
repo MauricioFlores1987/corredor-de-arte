@@ -1,18 +1,32 @@
 # 🎨 Corredor de Arte
 
-Juego de plataformas 2D (Phaser 3). 10 etapas, jefe final, minijuego de lienzos y cinemática de cierre.
-Funciona en PC (teclado) y celular (botones táctiles en pantalla). Ponlo el celular en horizontal.
+Juego de plataformas 2D (Phaser 3) con escenarios y personajes ilustrados.
 
-## Archivos (deben quedar juntos en la misma carpeta)
-- `index.html` – el juego
-- `phaser.min.js` – motor del juego (incluido, no necesita internet)
+## Archivos (todos juntos en la raíz del repositorio de GitHub)
+- `index.html` – el juego · `phaser.min.js` – motor
+- `manifest.webmanifest`, `icon-192.png`, `icon-512.png` – pantalla completa desde la pantalla de inicio
+- `menu.jpg`, `bg01.jpg` … `bg10.jpg`, `final.jpg` – fondos
+- `girl_front.png`, `boy_front.png` – personajes del menú
+- `girl_atlas.png`, `boy_atlas.png` – cuadros de animación de los personajes iniciales
+- `c1_atlas.png` … `c4_atlas.png`, `portraits.png` – los 4 artistas desbloqueables (50 gotitas cada uno) y sus retratos
+- `bed_blanket.png`, `manta.png` – manta de la escena final
+- `tienda.jpg`, `shop_atlas.png` – fondo de la tienda e íconos (poderes, mejora del pincel y gorros)
 
-## Publicar en GitHub Pages (gratis)
-1. Entra a github.com → botón **+** → **New repository**. Nombre: `corredor-de-arte`, marca **Public** → **Create repository**.
-2. En la página del repositorio pulsa **uploading an existing file**.
-3. Arrastra (o elige) `index.html`, `phaser.min.js` y `README.md` → **Commit changes**.
-4. Ve a **Settings → Pages**. En *Source* elige **Deploy from a branch**, rama **main**, carpeta **/(root)** → **Save**.
-5. Espera 1–2 minutos y recarga. Tu juego estará en: `https://TU-USUARIO.github.io/corredor-de-arte/`
+## Importante
+Las imágenes se ven desde GitHub Pages (o cualquier servidor). Si abres `index.html` directamente como archivo,
+el navegador las bloquea y el juego usa personajes y fondos dibujados por código (funciona igual, sin las ilustraciones).
+
+## Actualizar en GitHub
+**Add file → Upload files**, arrastra los archivos nuevos o cambiados (los que ya existen se reemplazan) → **Commit changes**.
+Espera 1–2 minutos y recarga con fuerza (en celular: cierra y abre la pestaña).
 
 ## Controles
-PC: ← → / A D mover · Espacio / W saltar · X / Z pincel. Celular: ◀ ▶ ⬆ 🖌️.
+PC: ← → / A D mover · Espacio / W saltar · X / Z pincel · C bumerang · P o Esc pausa · F pantalla completa.
+Celular: ◀ ▶ ⬆ 🖌️, botón 🪃 (bumerang, tras comprarlo), botón ⏸ y botón ⛶.
+
+## Tienda y progreso
+Las gotitas se guardan en el navegador (localStorage) y se gastan en la 🛒 Tienda (menú, pausa y fin de partida). Cada 50 gotitas acumuladas dan una vida. El progreso es por dispositivo y navegador.
+
+
+## Gorros (sistema por atlas)
+Cada combinación personaje + gorro es un atlas propio: `<personaje>_<gorro>_atlas.png` (personajes: boy, girl, c1-c4; gorros: vaquero, bufon, gato, gorra, helice, mago, sombrero_paleta, chef, vikingo). Celdas de 180×248 px, pies a 2 px del borde inferior. Se cargan solo al equipar el gorro (función `skinLoad`) y se aplican al iniciar la siguiente etapa. Un gorro solo se usa si figura en `SKINS`; si no, el personaje conserva su boina.
