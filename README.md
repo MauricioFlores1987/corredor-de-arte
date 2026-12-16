@@ -30,3 +30,10 @@ Las gotitas se guardan en el navegador (localStorage) y se gastan en la 🛒 Tie
 
 ## Gorros (sistema por atlas)
 Cada combinación personaje + gorro es un atlas propio: `<personaje>_<gorro>_atlas.png` (personajes: boy, girl, c1-c4; gorros: vaquero, bufon, gato, gorra, helice, mago, sombrero_paleta, chef, vikingo). Celdas de 180×248 px, pies a 2 px del borde inferior. Se cargan solo al equipar el gorro (función `skinLoad`) y se aplican al iniciar la siguiente etapa. Un gorro solo se usa si figura en `SKINS`; si no, el personaje conserva su boina.
+
+## Versión 2
+- Gorros corregidos (hélices y puntas del bufón) y 54 atlas regenerados.
+- Botones en pantalla también en PC (clic del mouse); se pueden ocultar en PC desde ⚙ Opciones.
+- ⚙ Opciones (menú y pausa): música, efectos, vibración y botones, guardados en el dispositivo.
+- Impacto al golpear (sacudida leve y vibración), cámara que mira hacia adelante y viñeta.
+- Modo sin conexión (`sw.js`) e ícono de la app (pincel con boina).
